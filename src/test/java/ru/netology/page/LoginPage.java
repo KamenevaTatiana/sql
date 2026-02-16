@@ -3,6 +3,7 @@ package ru.netology.page;
 import com.codeborne.selenide.SelenideElement;
 import ru.netology.data.DataHelper;
 
+import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 
@@ -13,8 +14,8 @@ public class LoginPage {
     private final SelenideElement loginButton = $("[data-test-id='action-login']");
     private final SelenideElement errorNotification = $("[data-test-id='error-notification']");
 
-    public void errorVisible() {
-        errorNotification.shouldBe(visible);
+    public void errorVisible(String expectedText) {
+        errorNotification.shouldBe(visible).shouldHave(text(expectedText));
     }
 
     public VerificationPage validLogin(DataHelper.AuhtInfo auhtInfo) {

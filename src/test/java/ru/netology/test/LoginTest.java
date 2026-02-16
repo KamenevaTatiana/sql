@@ -31,7 +31,7 @@ public class LoginTest {
         var loginPage = open("http://localhost:9999", LoginPage.class);
         var authInfo = DataHelper.generateRandomUser();
         loginPage.validLogin(authInfo);
-        loginPage.errorVisible();
+        loginPage.errorVisible("Ошибка");
     }
 
     @Test
@@ -42,6 +42,6 @@ public class LoginTest {
         verificationPage.pageVisible();
         var verificationCode = DataHelper.generateRandomVerificationCode();
         verificationPage.verify(verificationCode.getCode());
-        verificationPage.errorVisible();
+        verificationPage.errorVisible("Ошибка");
     }
 }

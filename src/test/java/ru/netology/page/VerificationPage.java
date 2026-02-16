@@ -2,6 +2,7 @@ package ru.netology.page;
 
 import com.codeborne.selenide.SelenideElement;
 
+import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 
@@ -15,8 +16,8 @@ public class VerificationPage {
         codeField.shouldBe(visible);
     }
 
-    public void errorVisible () {
-        errorNotification.shouldBe(visible);
+    public void errorVisible (String expectedText) {
+        errorNotification.shouldBe(visible).shouldHave(text(expectedText));
     }
 
     public void verify(String verificationCode) {
